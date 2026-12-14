@@ -142,19 +142,19 @@ jobs:
        # ======== 2. 编译 Passwall 最新版（使用 package 编译法，更新和安装 feeds 命令之后）推荐 =========
        # 不推荐使用写入 ./feeds.conf.default 编译法
        # immortalwrt 插件库已经包含 Passwall ，若源码被删除或编译最新版，使用以下命令自行编译，打开 immortalwrt官方插件库查询：https://github.com/immortalwrt/immortalwrt（选择 openwrt-24.10分支，打开 feeds.conf.default文件，再打开luci仓库找到“applications”查询插件）
-    - name: Import Official Recommended Passwall
-      working-directory: /builder/openwrt
-      run: |
+    #- name: Import Official Recommended Passwall
+    #  working-directory: /builder/openwrt
+    #  run: |
         # 移除 openwrt feeds 自带的核心库
-        rm -rf feeds/packages/net/{xray-core,v2ray-geodata,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-plugin,xray-plugin,geoview,shadow-tls}
-        git clone https://github.com/Openwrt-Passwall/openwrt-passwall-packages package/passwall-packages
+    #    rm -rf feeds/packages/net/{xray-core,v2ray-geodata,sing-box,chinadns-ng,dns2socks,hysteria,ipt2socks,microsocks,naiveproxy,shadowsocks-rust,shadowsocksr-libev,simple-obfs,tcping,v2ray-plugin,xray-plugin,geoview,shadow-tls}
+    #    git clone https://github.com/Openwrt-Passwall/openwrt-passwall-packages package/passwall-packages
 
         # 移除 openwrt feeds 过时的luci版本
-        rm -rf feeds/luci/applications/luci-app-passwall
-        git clone https://github.com/Openwrt-Passwall/openwrt-passwall package/passwall-luci
+    #    rm -rf feeds/luci/applications/luci-app-passwall
+    #    git clone https://github.com/Openwrt-Passwall/openwrt-passwall package/passwall-luci
 
         # 删除临时目录
-        rm -rf tmp
+    #    rm -rf tmp
         
     # 范例 1: 添加源码中没有的第三方插件，必须放在 feeds命令之后，注意拉取命令的保存路径，打开Lede官方插件库查询：https://github.com/coolsnowwolf/lede/blob/master/feeds.conf.default（打开luci仓库找到“applications”查询插件）
     #- name: Import external feeds - OpenAppFilter

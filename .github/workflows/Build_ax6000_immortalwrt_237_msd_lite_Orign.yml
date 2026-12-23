@@ -88,7 +88,7 @@ jobs:
       run: |
         # 拉取 237大佬 openwrt-25.12-flowoffload-mtwifi 分支
         git clone -b openwrt-25.12-flowoffload-mtwifi --single-branch --filter=blob:none "$REPO_URL" /builder/openwrt || { echo 'Git clone failed!'; exit 1; }
-	
+
     - name: Update feeds
       working-directory: /builder/openwrt
       run: |
@@ -141,7 +141,7 @@ jobs:
         # 更改主机名
         sed -i 's/ImmortalWrt/Redmi-AX6000/g' /builder/openwrt/package/base-files/files/bin/config_generate
         rm -rf tmp && make defconfig
-		
+
     - name: Download package
       working-directory: /builder/openwrt
       run: |

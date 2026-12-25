@@ -117,7 +117,7 @@ jobs:
 
         # 2. 再导入 MT7986 无线配置
         ./mtwifi_config/import-mtwifi-config.sh mt7986
-        rm -rf tmp && make defconfig
+        rm -rf tmp
         
         # 3. 最后才能追加你要的插件配置，打开 feeds.conf.default文件，再打开luci仓库，选择“openwrt-25.12”分支，找到“applications”查询插件
         cat >> .config <<EOF

@@ -86,8 +86,8 @@ jobs:
       env:
         REPO_URL: https://github.com/immortalwrt/immortalwrt
       run: |
-        # 默认编译 openwrt-24.10 分支，若编译最新版，请填入最新分支名称 
-        git clone -b openwrt-24.10 --single-branch --filter=blob:none "$REPO_URL" /builder/openwrt || { echo 'Git clone failed!'; exit 1; }
+        # 默认编译 openwrt-25.12 分支，若编译最新版，请填入最新分支名称 
+        git clone -b openwrt-25.12 --single-branch --filter=blob:none "$REPO_URL" /builder/openwrt || { echo 'Git clone failed!'; exit 1; }
         
         # ======== 编译下方插件，请先去掉注释 ========
         #cd /builder/openwrt
@@ -168,7 +168,7 @@ jobs:
     - name: Import external feeds - poweroff
       working-directory: /builder/openwrt
       run: |
-       git clone -b openwrt-24.10 https://github.com/sky2016cn/luci-app-poweroff.git package/luci-app-poweroff
+       git clone https://github.com/sky2016cn/luci-app-poweroff.git package/luci-app-poweroff
 
     - name: Configuration Customization - Build_x86_EFI_immortalwrt
       env:

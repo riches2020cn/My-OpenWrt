@@ -168,7 +168,7 @@ jobs:
     - name: Import external feeds - poweroff
       working-directory: /builder/openwrt
       run: |
-       git clone https://github.com/sky2016cn/luci-app-poweroff.git package/luci-app-poweroff
+       git clone -b openwrt-24.10 https://github.com/sky2016cn/luci-app-poweroff.git package/luci-app-poweroff
 
     - name: Configuration Customization - Build_x86_EFI_immortalwrt
       env:
